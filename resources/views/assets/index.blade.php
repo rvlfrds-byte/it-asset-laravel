@@ -61,11 +61,37 @@
         </a>
     @endif
 
-    @if(auth()->user()->canManageAssets())
-        <a class="table-link" href="{{ route('assets.edit', $asset) }}">
-            Edit
-        </a>
-    @endif
+
+@if(auth()->user()->canManageAssets())
+
+    <a class="table-link"
+       href="{{ route('assets.edit', $asset) }}">
+        Edit
+    </a>
+
+    <form action="{{ route('assets.destroy', $asset) }}"
+          method="POST"
+          style="display: inline;"
+          onsubmit="return confirm('Apakah Anda yakin ingin menghapus aset ini?')">
+
+        @csrf
+        @method('DELETE')
+
+        <button type="submit"
+                class="table-link"
+                style="color: #dc2626;
+                       background: transparent;
+                       border: none;
+                       padding: 0;
+                       cursor: pointer;">
+            Delete
+        </button>
+
+    </form>
+
+@endif
+
+
 </td>
         </tr>
         @empty <tr><td colspan="7"><div class="empty-state">Belum ada aset yang sesuai. Ubah filter atau tambahkan aset baru.</div></td></tr>
